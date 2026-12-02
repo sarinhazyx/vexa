@@ -1,5 +1,6 @@
- const parametros = new URLSearchParams(window.location.search);
+const parametros = new URLSearchParams(window.location.search);
     const tipo = parametros.get("tipo") === "empresa" ? "empresa" : "freelancer";
+    document.getElementById("loginForm").noValidate = true;
 
     const tituloLogin = document.getElementById("tituloLogin");
     const subtituloLogin = document.getElementById("subtituloLogin");
@@ -32,11 +33,11 @@
       email.placeholder = "seuemail@exemplo.com";
     }
 
-    linkCadastro.href = `cadastro.html?tipo=${tipo}`;
+    linkCadastro.href = `../../cadastro.html?tipo=${tipo}`;
 
     linkEsqueciSenha.addEventListener("click", function(event) {
       event.preventDefault();
-      window.location.href = `esqueci-senha.html?tipo=${tipo}`;
+      window.location.href = `../../esqueci-senha.html?tipo=${tipo}`;
     });
 
     document.getElementById("alternarSenha").addEventListener("click", function() {
@@ -51,6 +52,12 @@
     document.getElementById("loginForm").addEventListener("submit", function(event) {
       event.preventDefault();
       alert("Login de demonstração concluído! Ainda não há autenticação real.");
+
+      if (tipo === "empresa") {
+        window.location.href = "../empresa/index.html";
+      } else {
+        window.location.href = "freelancer.html";
+      }
     });
 
     document.querySelectorAll("[data-social]").forEach(function(botao) {

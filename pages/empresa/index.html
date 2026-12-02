@@ -15,44 +15,117 @@
 
     <!-- Estilização -->
     <link rel="stylesheet" href="../../css/empresa.css">
+<link rel="stylesheet" href="../../css/integracao.css">
 </head>
 
 <body>
 
     <!-- Navegação superior -->
-    <header class="header">
-        <div class="header-container">
 
-            <a href="#" class="logo">
-                <span class="logo-symbol"></span>
-                <span>vexa</span>
-                <small>BUSINESS</small>
-            </a>
+<!-- NAVEGAÇÃO SUPERIOR -->
 
-            <nav class="navigation">
-                <button class="nav-link active" data-page="inicio">
-                    Visão geral
-                </button>
+<header class="header">
 
-                <button class="nav-link" data-page="projetos">
-                    Projetos
-                </button>
+    <div class="header-container">
 
-                <button class="nav-link" data-page="freelancers">
-                    Explorar talentos
-                </button>
 
-                <button class="nav-link" data-page="perfil">
-                    Minha empresa
-                </button>
-            </nav>
+        <!-- LOGOTIPO -->
 
-            <button class="profile-avatar" aria-label="Perfil da empresa">
-                E
+        <a href="#" class="logo">
+
+            <span class="logo-symbol">V</span>
+
+            <span>VEXA</span>
+
+        </a>
+
+
+
+        <!-- MENU PRINCIPAL -->
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-page="inicio">
+                Visão geral
             </button>
 
+
+            <button class="nav-link" data-page="projetos">
+                Projetos
+            </button>
+
+            <button class="nav-link" data-page="candidaturas">Candidaturas</button>
+
+
+            <button class="nav-link" data-page="freelancers">
+                Explorar talentos
+            </button>
+
+
+
+        </nav>
+
+
+
+        <!-- AÇÕES DO MENU -->
+
+        <div class="header-actions">
+<a class="vexa-switch" href="../../index.html" title="Voltar e escolher outra area">Trocar área</a>
+
+
+
+            <button class="header-project" id="header-new-project">
+
+                <i data-lucide="plus"></i>
+
+                Publicar projeto
+
+            </button>
+
+
+
+            <!-- NOTIFICAÇÕES -->
+
+            <div class="notification-container">
+
+                <button
+                    class="header-notification"
+                    id="notification-button"
+                    aria-label="Notificações"
+                    aria-expanded="false"
+                >
+
+                    <i data-lucide="bell"></i>
+
+                    <span class="bell-dot"></span>
+
+                </button>
+
+
+                <div class="notification-panel" id="notification-panel" hidden>
+                    <h3>Notifica&#231;&#245;es</h3>
+                    <div id="notification-list" aria-live="polite"></div>
+                </div>
+
+            </div>
+
+
+
+            <!-- PERFIL -->
+
+            <button class="profile-avatar" type="button" aria-label="Abrir perfil da TechNova" title="Perfil da TechNova">
+
+                E
+
+            </button>
+
+
         </div>
-    </header>
+
+
+    </div>
+
+</header>
 
     <!-- Conteúdo principal -->
     <main class="workspace" id="workspace">
@@ -191,22 +264,28 @@
 
     </main>
 
-    <!-- Janela de mensagens -->
+    <!-- Tela de mensagens -->
     <section class="chat-window" id="chat-window" hidden>
 
         <div class="chat-header">
-            <h2>Mensagens</h2>
+            <div><span class="chat-header-eyebrow">TechNova</span><h2>Mensagens</h2></div>
 
-            <button id="close-chat" aria-label="Fechar mensagens">
-                <i data-lucide="x"></i>
+            <button id="close-chat" aria-label="Voltar ao painel empresarial">
+                <i data-lucide="arrow-left"></i><span>Voltar ao painel</span>
             </button>
         </div>
 
-        <div class="chat-content" id="chat-content">
-            <div class="chat-empty">
-                <i data-lucide="messages-square"></i>
-                <h3>Suas conversas</h3>
-                <p>Conecte-se com novos talentos.</p>
+        <div class="business-messages-layout">
+            <aside class="business-conversation-list" aria-label="Lista de conversas">
+                <h3>Conversas</h3>
+                <div id="chat-conversation-list"></div>
+            </aside>
+            <div class="chat-content" id="chat-content">
+                <div class="chat-empty">
+                    <i data-lucide="messages-square"></i>
+                    <h3>Selecione uma conversa</h3>
+                    <p>Escolha uma candidatura para visualizar as mensagens.</p>
+                </div>
             </div>
         </div>
 
@@ -222,6 +301,9 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Funcionalidades -->
+    <script src="../../js/portfolio-data.js"></script>
+    <script src="../../js/avaliacoes.js"></script>
+    <script src="../../js/demo-data.js"></script>
     <script src="../../js/empresa.js"></script>
 
 </body>

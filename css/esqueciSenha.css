@@ -1,11 +1,11 @@
  :root {
-      --fundo: #10091e;
+      --fundo: #171329;
       --fundo-card: rgba(255, 255, 255, 0.018);
-      --principal: #762de8;
-      --destaque: #a65cf4;
-      --suave: #c5aeff;
+      --principal: #5426A8;
+      --destaque: #8657E8;
+      --suave: #C5AEFF;
       --texto: #f8f7fc;
-      --texto-suave: #c5bedc;
+      --texto-suave: #C5AEFF;
       --borda: rgba(134, 87, 232, 0.34);
       --campo: rgba(255, 255, 255, 0.015);
     }
@@ -32,6 +32,9 @@
     input {
       font: inherit;
     }
+
+    button:focus-visible, a:focus-visible { outline:2px solid var(--suave); outline-offset:3px; }
+    button:disabled { cursor:not-allowed; opacity:.56; }
 
     .container {
       width: 100%;
@@ -150,7 +153,7 @@
 
     .campo input:focus {
       border-color: var(--destaque);
-      box-shadow: 0 0 0 3px rgba(166, 92, 244, 0.14);
+      box-shadow: 0 0 0 3px rgba(134, 87, 232, 0.14);
     }
 
     .botao {
@@ -170,6 +173,8 @@
       transform: translateY(-2px);
       filter: brightness(1.12);
     }
+
+    .botao:active { transform:translateY(1px); filter:none; }
 
     .botao:focus-visible,
     .voltar-login:focus-visible {

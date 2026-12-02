@@ -1,0 +1,3 @@
+VEXA - plataforma integrada (prototipo)
+Extraia todo o ZIP. Abra index.html para navegar, ou use INICIAR.bat (Python instalado) para compartilhar dados entre as areas no mesmo navegador. Alternativa: no terminal da pasta, python -m http.server 8000 --bind 127.0.0.1 e abra http://localhost:8000/.
+Login e cadastro demonstrativos. Dados locais, sem servidor de autenticacao ou sincronizacao entre computadores. Projetos novos aparecem na area freelancer com orcamento a combinar e modalidade remota demonstrativa. Use Trocar area para retornar a entrada. Recursos externos de fonte e icones podem exigir internet.

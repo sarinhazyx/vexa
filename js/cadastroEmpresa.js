@@ -1,4 +1,4 @@
- const parametros = new URLSearchParams(window.location.search);
+const parametros = new URLSearchParams(window.location.search);
     const perfilInicial = parametros.get("tipo");
 
     const camposPerfil = document.getElementById("camposPerfil");
@@ -68,7 +68,7 @@
 
       botaoFreelancer.setAttribute("aria-pressed", String(!ehEmpresa));
       botaoEmpresa.setAttribute("aria-pressed", String(ehEmpresa));
-      linkLogin.href = `login.html?tipo=${tipoAtual}`;
+      linkLogin.href = `../../login.html?tipo=${tipoAtual}`;
 
       if (ehEmpresa) {
         camposPerfil.innerHTML =
@@ -125,4 +125,10 @@
         "Cadastro demonstrativo concluído! " +
         "A criação de contas real será integrada depois."
       );
+
+      if (tipoAtual === "empresa") {
+        window.location.href = "../empresa/index.html";
+      } else {
+        window.location.href = "../freelancer/freelancer.html";
+      }
     });

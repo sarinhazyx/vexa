@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171329">
+    <title>VEXA — Área do Freelancer</title>
+    <link rel="stylesheet" href="../../css/freelancer.css">
+    <script src="../../js/portfolio-data.js" defer></script>
+    <script src="../../js/avaliacoes.js" defer></script>
+    <script src="../../js/demo-data.js" defer></script>
+    <script src="../../js/freelancer.js" defer></script>
+<link rel="stylesheet" href="../../css/integracao.css">
+</head>
+<body>
+    <header class="top-header">
+        <a class="brand" href="#explore" aria-label="VEXA — início"><span class="brand-mark" aria-hidden="true">V</span><span>VEXA</span></a>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <button class="nav-link active" type="button" data-view="explore">Explorar</button>
+            <button class="nav-link" type="button" data-view="applications">Minhas candidaturas</button>
+            <button class="nav-link" type="button" data-view="portfolio">Meu Portfólio</button>
+        </nav>
+        <div class="header-actions">
+<a class="vexa-switch" href="../../index.html" title="Voltar e escolher outra area">Trocar área</a>
+
+            <button class="icon-button" id="freelancerNotificationButton" type="button" aria-label="Abrir notificações" aria-expanded="false" aria-controls="freelancerNotificationPanel">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                <span class="notification-dot" id="freelancerNotificationDot" aria-hidden="true" hidden></span>
+            </button>
+            <button class="header-avatar" id="freelancerAvatarButton" type="button" aria-label="Abrir Meu perfil">MC</button>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="exploreView" class="view active" aria-labelledby="exploreTitle">
+            <div class="explore-dashboard">
+                <div class="explore-heading">
+                    <p class="eyebrow">Área do freelancer</p>
+                    <h1 id="exploreTitle">Encontre seu próximo <span>projeto.</span></h1>
+                    <p>Explore oportunidades alinhadas às suas habilidades.</p>
+                </div>
+                <div class="explore-toolbar">
+                    <label class="hero-search" for="heroSearch">
+                        <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                        <input id="heroSearch" type="search" placeholder="Buscar projetos ou habilidades" autocomplete="off">
+                    </label>
+                    <aside class="filters" id="filtersPanel" aria-label="Filtros de oportunidades">
+                        <div class="filter-head">
+                            <button class="filter-toggle" id="filterToggle" type="button" aria-controls="filterControls" aria-expanded="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>
+                                <span>Filtros</span>
+                            </button>
+                        </div>
+                        <div class="filter-panel" id="filterControls">
+                            <div class="filter-panel-top"><strong>Refinar busca</strong><button id="clearFilters" type="button">Limpar filtros</button></div>
+                            <fieldset class="filter-group">
+                                <legend>Categoria</legend>
+                                <div class="category-row" role="group" aria-label="Filtrar por categoria">
+                                    <button class="category-card active" type="button" data-category="" aria-pressed="true">Todas</button>
+                                    <button class="category-card" type="button" data-category="Design" aria-pressed="false">Design</button>
+                                    <button class="category-card" type="button" data-category="Desenvolvimento" aria-pressed="false">Desenvolvimento</button>
+                                    <button class="category-card" type="button" data-category="Marketing" aria-pressed="false">Marketing</button>
+                                    <button class="category-card" type="button" data-category="Vídeo" aria-pressed="false">Vídeo</button>
+                                    <button class="category-card" type="button" data-category="Redação" aria-pressed="false">Redação</button>
+                                    <button class="category-card" type="button" data-category="Consultoria" aria-pressed="false">Consultoria</button>
+                                    <button class="category-card" type="button" data-category="Outros" aria-pressed="false">Outros</button>
+                                </div>
+                            </fieldset>
+                            <fieldset class="filter-group">
+                                <legend>Favoritos</legend>
+                                <label class="filter-option"><input type="checkbox" id="onlyFavoriteProjects">Somente projetos favoritos</label>
+                            </fieldset>
+                            <fieldset class="filter-group">
+                                <legend>Tipo de projeto</legend>
+                                <label class="filter-option"><input type="checkbox" name="type" value="Projeto pontual">Projeto pontual</label>
+                                <label class="filter-option"><input type="checkbox" name="type" value="Contrato recorrente">Contrato recorrente</label>
+                                <label class="filter-option"><input type="checkbox" name="type" value="Tempo integral">Tempo integral</label>
+                                <label class="filter-option"><input type="checkbox" name="type" value="Tempo parcial">Tempo parcial</label>
+                            </fieldset>
+                            <fieldset class="filter-group">
+                                <legend>Modalidade</legend>
+                                <label class="filter-option"><input type="checkbox" name="mode" value="Remoto">Remoto</label>
+                                <label class="filter-option"><input type="checkbox" name="mode" value="Híbrido">Híbrido</label>
+                                <label class="filter-option"><input type="checkbox" name="mode" value="Presencial">Presencial</label>
+                            </fieldset>
+                            <fieldset class="filter-group">
+                                <legend>Orçamento máximo</legend>
+                                <div class="range-row">
+                                    <input id="budgetRange" type="range" min="1000" max="20000" step="500" value="20000" aria-label="Orçamento máximo">
+                                    <div class="budget-labels"><span>R$ 1.000</span><span id="budgetLabel">R$ 20.000+</span></div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <section class="projects-section" aria-labelledby="projectsTitle">
+                <div class="projects-head">
+                    <div>
+                        <h2 id="projectsTitle">Projetos para você <span class="result-count" id="resultCount" aria-live="polite"></span></h2>
+                        <p class="projects-subtitle">Oportunidades disponíveis na plataforma.</p>
+                    </div>
+                    <div class="projects-tools">
+                        <label for="sortFilter">Ordenar por</label>
+                        <select id="sortFilter"><option value="recent">Mais recentes</option><option value="budget">Maior orçamento</option></select>
+                    </div>
+                </div>
+                <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+            </section>
+        </section>
+
+        <section id="projectDetailsView" class="view" aria-labelledby="projectDetailsTitle">
+            <button class="back-link" id="backToProjects" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"/></svg>
+                Voltar para oportunidades
+            </button>
+            <div class="project-details-layout">
+                <article class="project-detail-main">
+                    <header class="project-detail-header">
+                        <p class="eyebrow" id="detailCategory"></p>
+                        <h1 id="projectDetailsTitle" tabindex="-1"></h1>
+                        <p class="detail-company-line" id="detailCompanyLine" hidden>Publicado por <strong id="detailCompany"></strong></p>
+                        <div class="detail-meta detail-meta-compact">
+                            <span id="detailModeGroup"><span class="detail-label">Modalidade</span><strong id="detailMode"></strong></span>
+                            <span id="detailTypeGroup"><span class="detail-label">Tipo de projeto</span><strong id="detailType"></strong></span>
+                        </div>
+                    </header>
+                    <section class="project-detail-section" id="descriptionSection">
+                        <h2>Descrição do projeto</h2>
+                        <p id="detailDescription"></p>
+                    </section>
+                    <section class="project-detail-section" id="requirementsSection">
+                        <h2>Requisitos</h2>
+                        <ul id="detailRequirements"></ul>
+                    </section>
+                    <section class="project-detail-section offers-section" id="offersSection" hidden>
+                        <h2>O que oferecemos</h2>
+                        <div class="offer-grid" id="detailOffers"></div>
+                    </section>
+                    <section class="project-detail-section" id="additionalSection" hidden>
+                        <h2>Informações adicionais</h2>
+                        <dl class="additional-info" id="detailAdditional"></dl>
+                    </section>
+                </article>
+
+                <aside class="project-apply-panel" aria-label="Informações da empresa e candidatura">
+                    <div class="company-identity" id="applyCompanyBlock">
+                        <div class="company-logo" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V6l6-3 6 3v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 20v-4h4v4"/></svg>
+                        </div>
+                        <div class="company-identity-copy">
+                            <strong id="applyCompany"></strong>
+                            <button class="company-profile-link" type="button" disabled title="Em breve">
+                                Ver perfil da empresa
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg>
+                                <span>Em breve</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="apply-budget-block" id="applyBudgetBlock">
+                        <span class="detail-label">Orçamento do projeto</span>
+                        <strong id="applyBudget"></strong>
+                    </div>
+
+                    <div id="projectTrackingNotice" class="project-tracking-notice" hidden></div>
+                    <form class="inline-application-form" id="applicationForm">
+                        <input type="hidden" id="applyOpportunityId">
+                        <h2>Candidatar-se à oportunidade</h2>
+                        <p class="application-description">Envie sua candidatura e apresente por que você é a pessoa ideal para este projeto.</p>
+
+                        <div class="proposal-field">
+                            <div class="proposal-label-row">
+                                <label for="proposal">Mensagem de apresentação</label>
+                                <span id="proposalCount">0/1000</span>
+                            </div>
+                            <textarea id="proposal" name="proposal" rows="6" required maxlength="1000" placeholder="Conte sua experiência, habilidades e como você pode contribuir com este projeto."></textarea>
+                        </div>
+
+                        <div class="resume-field">
+                            <label for="resumeFile">Currículo <span>(opcional)</span></label>
+                            <input type="file" id="resumeFile" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                            <label class="resume-picker" for="resumeFile">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+                                <span id="resumePickerText">Selecionar currículo</span>
+                                <small>PDF, DOC ou DOCX</small>
+                            </label>
+                            <div class="resume-selected" id="resumeSelected" hidden>
+                                <span id="resumeName"></span>
+                                <button type="button" id="removeResume" aria-label="Remover currículo">Remover</button>
+                            </div>
+                            <p class="resume-error" id="resumeError" role="alert" hidden>Selecione apenas arquivos PDF, DOC ou DOCX.</p>
+                        </div>
+
+                        <button class="btn btn-primary inline-apply-button" type="submit">Enviar candidatura</button>
+                    </form>
+                </aside>
+            </div>
+        </section>
+
+        <section id="messagesView" class="view" aria-labelledby="messagesTitle">
+            <div class="messages-heading">
+                <div>
+                    <p class="eyebrow">Comunicação</p>
+                    <h1 id="messagesTitle">Mensagens</h1>
+                </div>
+                <button class="messages-return" id="closeFreelancerMessages" type="button"><span aria-hidden="true">←</span> Voltar ao Freelancer</button>
+            </div>
+            <div class="freelancer-messages-layout">
+                <aside class="conversation-list-panel" aria-label="Lista de conversas">
+                    <div class="conversation-list-heading">
+                        <h2>Conversas</h2>
+                    </div>
+                    <div class="freelancer-conversation-list" id="freelancerConversationList"></div>
+                </aside>
+                <section class="freelancer-chat-panel" aria-label="Conversa selecionada">
+                    <div id="freelancerChatEmpty" class="freelancer-chat-empty">
+                        <h2>Selecione uma conversa</h2>
+                        <p>Escolha uma empresa para visualizar as mensagens do projeto.</p>
+                    </div>
+                    <div id="freelancerChatConversation" hidden>
+                        <header class="freelancer-chat-header">
+                            <button class="freelancer-chat-back" id="backToConversationList" type="button" aria-label="Voltar à lista de conversas">← <span>Conversas</span></button>
+                            <div>
+                                <strong id="freelancerChatCompany"></strong>
+                                <p><span id="freelancerChatProject"></span> <span id="freelancerChatApplication"></span></p>
+                            </div>
+                        </header>
+                        <div class="freelancer-message-list" id="freelancerMessageList" aria-live="polite"></div>
+                        <form class="freelancer-message-form" id="freelancerMessageForm">
+                            <textarea id="freelancerMessageInput" rows="2" aria-label="Mensagem" placeholder="Escreva uma mensagem..." required></textarea>
+                            <button class="btn btn-primary" type="submit" aria-label="Enviar mensagem">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.7-7.8L3 10.5 21 3Z"/><path d="M9.8 13.2 21 3"/></svg>
+                                <span>Enviar</span>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <aside class="freelancer-notification-panel" id="freelancerNotificationPanel" aria-label="Notificações" hidden>
+            <div class="notification-panel-head"><strong>Notificações</strong><button id="clearFreelancerNotifications" type="button">Limpar</button></div>
+            <div id="freelancerNotificationList"></div>
+        </aside>
+
+        <section id="portfolioView" class="view" aria-labelledby="portfolioTitle">
+            <div class="portfolio-layout">
+                <aside class="portfolio-sidebar">
+                    <div class="portfolio-avatar" id="portfolioAvatar">MC</div>
+                    <h1 id="portfolioName">Mariana Costa</h1>
+                    <p id="portfolioProfession">UI/UX Designer</p>
+                    <p id="portfolioLocation">São Paulo, SP</p>
+                    <p id="portfolioHeadline"></p>
+                    <div class="portfolio-skills" id="portfolioSkills"></div>
+                    <button class="btn btn-secondary" id="editPortfolioPresentation" type="button">Editar apresentação</button>
+                </aside>
+
+                <div class="portfolio-main">
+                    <section class="portfolio-section">
+                        <div class="portfolio-section-head"><h2>Sobre mim</h2><button class="portfolio-edit" type="button" data-edit-section="sobre">Editar</button></div>
+                        <p id="portfolioAbout">Designer focada em criar experiências digitais simples, acessíveis e alinhadas aos objetivos do negócio.</p>
+                    </section>
+
+                    <section class="portfolio-section">
+                        <div class="portfolio-section-head"><h2>Experiência profissional</h2><button class="portfolio-add" type="button" data-add-section="experiencias">Adicionar</button></div>
+                        <div id="portfolioExperiences"></div>
+                    </section>
+
+                    <section class="portfolio-section">
+                        <div class="portfolio-section-head"><h2>Projetos realizados na plataforma</h2></div>
+                        <div id="portfolioCompletedProjects"></div>
+                    </section>
+
+                    <section class="portfolio-section">
+                        <div class="portfolio-section-head"><h2>Projetos externos</h2><button class="portfolio-add" type="button" data-add-section="projetosExternos">Adicionar</button></div>
+                        <div id="portfolioExternalProjects"></div>
+                    </section>
+
+                    <section class="portfolio-section">
+                        <div class="portfolio-section-head"><h2>Formação acadêmica</h2><button class="portfolio-add" type="button" data-add-section="formacao">Adicionar</button></div>
+                        <div id="portfolioEducation"></div>
+                    </section>
+
+                    <section class="portfolio-section">
+                        <div class="portfolio-section-head"><h2>Cursos e certificações</h2><button class="portfolio-add" type="button" data-add-section="cursos">Adicionar</button></div>
+                        <div id="portfolioCourses"></div>
+                    </section>
+
+                    <section class="portfolio-section">
+                        <div class="portfolio-section-head"><h2>Currículo</h2></div>
+                        <input type="file" id="portfolioResumeFile" accept=".pdf,.doc,.docx" hidden>
+                        <button class="btn btn-secondary" id="portfolioResumeSelect" type="button">Selecionar currículo</button>
+                        <div class="portfolio-resume" id="portfolioResume"></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section id="applicationsView" class="view" aria-labelledby="applicationsTitle">
+            <section class="freelancer-projects-section" id="freelancerProjectsSection" aria-label="Projetos selecionados" hidden><h2>Projetos selecionados</h2></section>
+            <div class="page-heading"><p class="eyebrow">Acompanhe seus envios</p><h1 id="applicationsTitle">Minhas candidaturas</h1><p>Veja o andamento das oportunidades para as quais você se candidatou.</p></div>
+            <div class="summary" aria-label="Resumo das candidaturas">
+                <div class="stat"><span>Total de candidaturas</span><strong id="totalApplications">3</strong></div>
+                <div class="stat"><span>Em análise</span><strong id="pendingApplications">2</strong></div>
+                <div class="stat"><span>Aprovadas</span><strong id="acceptedApplications">1</strong></div>
+            </div>
+            <table class="applications-table">
+                <thead><tr><th scope="col">Oportunidade</th><th scope="col">Empresa</th><th scope="col">Enviado em</th><th scope="col">Status</th><th scope="col">Ações</th></tr></thead>
+                <tbody id="applicationsBody"></tbody>
+            </table>
+        </section>
+
+        <section id="profileView" class="view" aria-labelledby="profileTitle">
+            <div class="page-heading"><p class="eyebrow">Sua apresentação profissional</p><h1 id="profileTitle">Meu perfil</h1><p>Compartilhe suas informações e destaque suas habilidades.</p></div>
+            <div class="profile-layout">
+                <aside class="profile-card">
+                    <div class="profile-avatar" aria-hidden="true">MC</div>
+                    <h2>Mariana Costa</h2><p>UI/UX Designer</p>
+                    <button class="btn btn-secondary" type="button">Alterar foto</button>
+                </aside>
+                <form class="profile-form" id="profileForm">
+                    <h2>Informações do perfil</h2>
+                    <div class="form-grid">
+                        <div class="form-field"><label for="fullName">Nome completo</label><input id="fullName" name="fullName" value="Mariana Costa" autocomplete="name"></div>
+                        <div class="form-field"><label for="profession">Profissão</label><input id="profession" name="profession" value="UI/UX Designer"></div>
+                        <div class="form-field"><label for="email">E-mail</label><input id="email" name="email" type="email" value="mariana@email.com" autocomplete="email"></div>
+                        <div class="form-field"><label for="location">Localização</label><input id="location" name="location" value="São Paulo, SP" autocomplete="address-level2"></div>
+                        <div class="form-field full"><label for="skills">Habilidades</label><input id="skills" name="skills" value="Figma, UX Research, Design System"></div>
+                        <div class="form-field full"><label for="bio">Sobre mim</label><textarea id="bio" name="bio" rows="5">Designer focada em criar experiências digitais simples, acessíveis e alinhadas aos objetivos do negócio.</textarea></div>
+                        <div class="form-actions full"><button class="btn btn-primary" type="submit">Salvar alterações</button></div>
+                    </div>
+                </form>
+            </div>
+            <section class="profile-ratings-panel" id="freelancerRatings" aria-labelledby="freelancerRatingsTitle">
+                <h2 id="freelancerRatingsTitle">Avaliações recebidas</h2>
+                <div id="freelancerRatingsContent"><p class="rating-empty">Ainda não possui avaliações.</p></div>
+            </section>
+        </section>
+    </main>
+
+    <button class="messages-fab" id="freelancerMessagesFab" type="button" aria-label="Abrir mensagens" aria-expanded="false" aria-controls="messagesView">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.7-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+        <span class="messages-fab-dot" id="freelancerMessagesDot" aria-hidden="true" hidden></span>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite">Candidatura enviada com sucesso!</div>
+</body>
+</html>
